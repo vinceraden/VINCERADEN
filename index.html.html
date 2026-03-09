@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Captured Moments❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+<style>
+:root{
+--bg:#E6E6FA; /* lavender background */
+--bg-gradient: linear-gradient(120deg, #E6E6FA, #D8BFD8, #E0B0FF); /* soft lavender gradient */
+--paper:#fff9f1;
+--text:#333;
+}
+body.dark{
+--bg:#0a0a20;
+--bg-gradient: linear-gradient(120deg, #1b1b3a, #2b1b4a, #3b2b6a);
+--paper:#1b1b3a;
+--text:#eee;
+background:var(--bg-gradient);
+}
+body{
+margin:0;
+font-family:Poppins;
+background:var(--bg-gradient);
+color:var(--text);
+overflow-x:hidden;
+transition: background 1s ease;
+}
+
+/* Stars with glow */
+.stars{
+position:fixed;
+top:0; left:0; width:100%; height:100%;
+pointer-events:none;
+z-index:0;
+}
+.star{
+position:absolute; width:2px; height:2px;
+background:white;
+border-radius:50%;
+box-shadow: 0 0 6px white;
+animation:twinkle 3s infinite alternate;
+}
+@keyframes twinkle{
+0%{opacity:0.2} 100%{opacity:1}
+}
+
+/* Constellation Intro */
+#constellation{
+position:fixed; top:0; left:0; width:100%; height:100%;
+background:black; z-index:10;
+display:flex; align-items:center; justify-content:center; flex-direction:column;
+color:white; font-family:'Patrick Hand';
+}
+#constellation canvas{position:absolute; top:0; left:0;}
+#constellation h2{z-index:2; font-size:30px; animation:fadeIn 3s;}
+@keyframes fadeIn{from{opacity:0} to{opacity:1}}
+
+/* Header */
+header{ text-align:center; padding:50px 20px; font-family:'Patrick Hand'; position:relative; z-index:1; }
+header h1{ font-size:40px; color:#DA70D6; text-shadow:1px 1px 2px #fff; }
+
+/* Love Timer */
+.loveTimer{ margin-top:10px; font-size:20px; background:rgba(255,255,255,0.6); display:inline-block; padding:10px 20px; border-radius:20px;}
+body.dark .loveTimer{ background:rgba(0,0,0,0.4); }
+
+/* Buttons */
+.toggle,.loveBtn{ position:fixed; top:20px; padding:10px 15px; border:none; border-radius:20px; cursor:pointer; color:white; z-index:2; }
+.toggle{right:20px;background:#DA70D6;}
+.loveBtn{right:150px;background:#EE82EE;}
+
+/* Page */
+.page{ background:rgba(255, 240, 255, 0.9); max-width:900px; margin:30px auto; padding:30px; border-radius:15px; box-shadow:0 15px 35px rgba(255,100,150,0.2); position:relative; z-index:1; backdrop-filter:blur(8px); }
+
+/* Slideshow */
+.slideshow{ overflow:hidden; border-radius:10px; width:100%; height:230px; }
+.slides{ display:flex; width:max-content; animation:slide 120s linear infinite; }
+.slides img{
+width:300px; height:230px; object-fit:cover; margin-right:10px; border-radius:10px;
+filter: brightness(1.05) contrast(1.08) saturate(1.2) sepia(0.1) hue-rotate(-10deg);
+box-shadow:0 10px 25px rgba(255,180,220,0.3);
+transition:transform 0.4s, filter 0.4s;
+}
+.slides img:hover{ transform:scale(1.05); filter:brightness(1.1) contrast(1.1) saturate(1.3) sepia(0.15) hue-rotate(-10deg);}
+@keyframes slide{0%{transform:translateX(0);} 100%{transform:translateX(-50%);}}
+
+/* Video */
+video{ width:100%; border-radius:10px; margin-top:20px; box-shadow:0 10px 25px rgba(255,180,220,0.3); }
+
+/* Lightbox */
+.lightbox{ position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.9); display:none; align-items:center; justify-content:center; z-index:5;}
+.lightbox img{ max-width:90%; max-height:90%; border-radius:10px; }
+
+/* Floating hearts */
+.heart{ position:fixed; bottom:-20px; animation:float 6s linear infinite; font-size:20px; }
+@keyframes float{0%{transform:translateY(0)} 100%{transform:translateY(-120vh)}}
+
+/* Falling petals & sunflowers */
+.petal, .sunflower{ position:fixed; top:-20px; animation-duration: 8s; animation-iteration-count: infinite;}
+.petal{ font-size:18px; animation-name:fall; }
+.sunflower{ font-size:25px; animation-name:sunfall; }
+@keyframes fall{0%{transform:translateY(0) rotate(0deg);} 100%{transform:translateY(120vh) rotate(360deg);}}
+@keyframes sunfall{0%{transform:translateY(0) rotate(0deg);} 100%{transform:translateY(120vh) rotate(360deg);}}
+
+/* Sparkle */
+.sparkle{ position:fixed; pointer-events:none; font-size:12px; animation:spark 0.8s linear forwards; color:#fff;}
+@keyframes spark{0%{opacity:1} 100%{opacity:0; transform:scale(2);}}
+
+/* Love Letter */
+#loveLetter{
+display:none; position:fixed; top:50%; left:50%; transform:translate(-50%,-50%);
+background: linear-gradient(145deg, #FDE6FF, #EECFF7); padding:40px 50px; border-radius:25px;
+box-shadow:0 20px 50px rgba(255,100,200,0.3); z-index:10; text-align:center; max-width:90%;
+font-family:'Patrick Hand', cursive; animation:fadeInLetter 0.8s ease-out;
+}
+#loveLetter h2{ font-size:32px; color:#DA70D6; margin-bottom:15px; text-shadow:1px 1px 2px #fff;}
+#loveLetter p{ font-size:20px; color:#333; line-height:1.6; text-shadow:0.5px 0.5px 1px #fff;}
+#loveLetter button{ margin-top:20px; padding:10px 25px; border:none; border-radius:20px; background:#EE82EE; color:white; font-size:18px; cursor:pointer; box-shadow:0 5px 15px rgba(255,100,200,0.4); transition:transform 0.3s;}
+#loveLetter button:hover{ transform:scale(1.1);}
+@keyframes fadeInLetter{0%{opacity:0; transform:translate(-50%,-60%);} 100%{opacity:1; transform:translate(-50%,-50%);} }
+
+footer{ text-align:center; padding:40px; opacity:.6; color:#fff; text-shadow:0.5px 0.5px 2px #aaa;}
+</style>
+</head>
+<body>
+
+<!-- Constellation Intro -->
+<div id="constellation">
+<h2>👉 Maria Nova Silvano, RMT 👈</h2>
+<canvas id="heartCanvas"></canvas>
+</div>
+
+<div class="stars" id="stars"></div>
+
+<button class="toggle" onclick="toggleMode()">🌙 Mode</button>
+<button class="loveBtn" onclick="openLoveLetter()">💌 Open Letter</button>
+
+<header>
+<h1>Captured Moments❤️</h1>
+<p>This little website is a window to our cherished moments, each one a sparkling memory I hold close. With you, every laugh, every touch, every glance feels like magic, and even ordinary days become precious memories I treasure forever.</p>
+<div class="loveTimer">⏳ We've known each other for<br><span id="timer"></span></div>
+</header>
+
+<audio id="bgMusic" loop src="kiliran.mp3"></audio>
+
+<div class="page">
+<h2>Treasured Memories 📸</h2>
+<div class="slideshow">
+<div class="slides">
+<img src="3.jpg">
+<img src="4.jpg">
+<img src="5.jpg">
+<img src="6.jpg">
+<img src="7.jpeg">
+<img src="8.jpeg">
+<img src="9.jpeg">
+<img src="10.jpeg">
+<img src="11.jpeg">
+<img src="12.png">
+<img src="13.jpeg">
+<img src="14.jpg">
+<img src="15.jpg">
+<img src="16.jpg">
+<img src="17.jpg">
+<img src="18.jpg">
+<img src="19.jpg">
+<img src="23.jpg">
+<img src="30.jpg">
+<img src="32.jpg">
+<img src="33.jpg">
+<img src="34.jpg">
+<img src="35.jpg">
+<img src="36.jpg">
+<img src="37.jpg">
+<img src="51.jpg">
+<img src="55.jpg">
+<img src="nova.jpg">
+<img src="nova2.jpg">
+<img src="df.jpg">
+<img src="g.jpg">
+<img src="gt.jpg">
+<img src="q.jpg">
+<img src="s.jpg">
+<img src="sdf.jpg">
+
+<!-- duplicate for seamless -->
+<img src="3.jpg">
+<img src="4.jpg">
+<img src="5.jpg">
+<img src="6.jpg">
+<img src="7.jpeg">
+<img src="8.jpeg">
+<img src="9.jpeg">
+<img src="10.jpeg">
+<img src="11.jpeg">
+<img src="12.png">
+<img src="13.jpeg">
+<img src="14.jpg">
+<img src="15.jpg">
+<img src="16.jpg">
+<img src="17.jpg">
+<img src="18.jpg">
+<img src="19.jpg">
+<img src="23.jpg">
+<img src="30.jpg">
+<img src="32.jpg">
+<img src="33.jpg">
+<img src="34.jpg">
+<img src="35.jpg">
+<img src="36.jpg">
+<img src="37.jpg">
+<img src="51.jpg">
+<img src="55.jpg">
+<img src="nova.jpg">
+<img src="nova2.jpg">
+<img src="df.jpg">
+<img src="g.jpg">
+<img src="gt.jpg">
+<img src="q.jpg">
+<img src="s.jpg">
+<img src="sdf.jpg">
+</div>
+</div>
+</div>
+
+<div class="page">
+<h2>Moments in Motion 🎥</h2>
+<video controls class="memoryVideo"><source src="31.mp4"></video>
+<video controls class="memoryVideo"><source src="nova.mp4"></video>
+</div>
+
+<div id="loveLetter">
+<h2>💌 My Special Letter</h2>
+<p>Dear Nova,<br>
+Every moment with you is a memory I want to keep for a lifetime. From the smallest smiles to the quietest whispers, each second we share becomes a part of my heart. Bisan pa sa imong gikapoy na pero gwapa gihapon nga pose, sa mga food reactions ug mangaon ta hangtud sa pagpatilaw nimo sa imong favorite cakes ug cookies—HAHAHA! Sa pag-paminaw sa akong ka-oa (Sadboy), sa pag-uban sa mga ganap nga mu-anha rag Cebu para makigdugan ug kaon nimo, ug makigduwa sa arcades with you, these ordinary days turn into treasures.<br>
+
+<br>You deserve every good thing life has to offer, and I’ll forever be your number one supporter. I’ll always be here for you, cheering you on, and I’m so proud of everything you are and all that you accomplish. I wish I could press pause on time just to stay here with you, these moments with you, because they’re so precious. Thank you for filling my life with warmth, laughter, and memories I will cherish always..</p>
+<br> Happy Women's Month, lods! 🌸🌻</p> 
+<button onclick="closeLoveLetter()">Close</button>
+</div>
+
+<footer>Made with ❤️ for someone special</footer>
+
+<div class="lightbox" id="lightbox">
+<img id="lightboxImg">
+</div>
+
+<script>
+/* Love Timer */
+function updateLoveTimer(){
+const startDate=new Date("October 6, 2025 00:00:00").getTime();
+const now=new Date().getTime();
+const diff=now-startDate;
+const days=Math.floor(diff/(1000*60*60*24));
+const hours=Math.floor((diff%(1000*60*60*24))/(1000*60*60));
+const minutes=Math.floor((diff%(1000*60*60))/(1000*60));
+const seconds=Math.floor((diff%(1000*60))/1000);
+document.getElementById("timer").innerHTML=days+" days "+hours+" hours "+minutes+" minutes "+seconds+" seconds ❤️";
+}
+setInterval(updateLoveTimer,1000);
+updateLoveTimer();
+
+/* Constellation Heart */
+const canvas=document.getElementById("heartCanvas");
+const ctx=canvas.getContext("2d");
+canvas.width=window.innerWidth; canvas.height=window.innerHeight;
+const heartPoints=[];
+for(let t=0;t<Math.PI*2;t+=0.2){
+const x=16*Math.pow(Math.sin(t),3);
+const y=-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t));
+heartPoints.push({x:canvas.width/2 + x*15, y:canvas.height/2 + y*15});
+}
+function drawHeart(){
+ctx.clearRect(0,0,canvas.width,canvas.height);
+heartPoints.forEach(p=>{ctx.beginPath(); ctx.arc(p.x,p.y,3,0,Math.PI*2); ctx.fillStyle="white"; ctx.fill();});
+ctx.beginPath();
+heartPoints.forEach((p,i)=>{ if(i==0)ctx.moveTo(p.x,p.y); else ctx.lineTo(p.x,p.y);});
+ctx.strokeStyle="white"; ctx.stroke();
+}
+setTimeout(()=>{ drawHeart(); },1000);
+setTimeout(()=>{ document.getElementById("constellation").style.display="none"; },5000);
+
+/* Dark Mode */
+function toggleMode(){document.body.classList.toggle("dark");}
+
+/* Love Letter */
+function openLoveLetter(){document.getElementById("loveLetter").style.display="block";}
+function closeLoveLetter(){document.getElementById("loveLetter").style.display="none";}
+
+/* Floating Hearts */
+function heart(){ const h=document.createElement("div"); h.className="heart"; h.innerHTML="💖"; h.style.left=Math.random()*100+"%"; document.body.appendChild(h); setTimeout(()=>h.remove(),6000);}
+setInterval(heart,500);
+
+/* Falling Petals */
+function petal(){ const p=document.createElement("div"); p.className="petal"; p.innerHTML="🌸"; p.style.left=Math.random()*100+"%"; document.body.appendChild(p); setTimeout(()=>p.remove(),8000);}
+setInterval(petal,700);
+
+/* Falling Sunflowers */
+function sunflower(){ const s=document.createElement("div"); s.className="sunflower"; s.innerHTML="🌻"; s.style.left=Math.random()*100+"%"; s.style.fontSize=(15+Math.random()*25)+"px"; s.style.color=`hsl(${30+Math.random()*20},70%,60%)`; s.style.transform=`rotate(${Math.random()*360}deg)`; document.body.appendChild(s); setTimeout(()=>s.remove(),10000);}
+setInterval(sunflower,1200);
+
+/* Sparkle Cursor */
+document.addEventListener("mousemove",e=>{
+const s=document.createElement("div");
+s.className="sparkle";
+s.innerHTML="✨";
+s.style.left=e.pageX+"px";
+s.style.top=e.pageY+"px";
+document.body.appendChild(s);
+setTimeout(()=>s.remove(),800);
+});
+
+/* Lightbox */
+const imgs=document.querySelectorAll(".slides img");
+const lightbox=document.getElementById("lightbox");
+const lightboxImg=document.getElementById("lightboxImg");
+imgs.forEach(img=>{img.onclick=()=>{lightbox.style.display="flex"; lightboxImg.src=img.src;}});
+lightbox.onclick=()=>{lightbox.style.display="none";}
+
+/* Music control for videos */
+const bgMusic=document.getElementById("bgMusic");
+const videos=document.querySelectorAll(".memoryVideo");
+videos.forEach(video=>{
+video.addEventListener("play",()=>bgMusic.volume=0.2);
+video.addEventListener("pause",()=>bgMusic.volume=1);
+video.addEventListener("ended",()=>bgMusic.volume=1);
+});
+
+/* Play bg music after first user interaction */
+document.addEventListener('click', function playMusic() {
+    bgMusic.play().catch(()=>console.log("User gesture required to play music."));
+    document.removeEventListener('click', playMusic);
+});
+</script>
+</body>
+</html>
